@@ -46,10 +46,18 @@ func codeOf(err error) string {
 }
 
 type options struct {
+	consumerGPU                    bool
 	command, directory, revision   string
 	paths, include, exclude        []string
 	workers                        int
 	dry, quiet, machine, noBrowser bool
+}
+
+func (o options) displayName() string {
+	if o.consumerGPU {
+		return "Magi-2 Local (INT4)"
+	}
+	return "MAGI-2"
 }
 
 var keyFormat = regexp.MustCompile(`^[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}:[!-~]{1,1000}$`)
@@ -175,14 +183,14 @@ func run(ctx context.Context, o options) error {
 func (client *apiClient) execute(ctx context.Context, o options) error {
 	switch o.command {
 	case "info":
-		model, err := client.card(ctx)
+		model, err := client.modelInfo(ctx, o)
 		if err != nil {
 			return err
 		}
 		if o.machine {
 			return json.NewEncoder(os.Stdout).Encode(map[string]card{"model": model})
 		}
-		fmt.Printf("MAGI-2  %s  %d files  %d bytes\n", model.Revision, model.Count, model.Bytes)
+		fmt.Printf("%s  %s  %d files  %d bytes\n", o.displayName(), model.Revision, model.Count, model.Bytes)
 		return nil
 	case "download":
 		return client.download(ctx, o)

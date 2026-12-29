@@ -291,7 +291,7 @@ func (c *apiClient) download(ctx context.Context, o options) error {
 	}
 	verbose := !o.quiet && !o.machine
 	if verbose {
-		fmt.Fprintf(os.Stderr, "MAGI-2 %s → %s\n%d files · %d bytes · %d verified · %d bytes left · %d bytes free\n", m.Revision, w.dir, report.Files, report.Bytes, report.FilesVerified, report.Remaining, report.Available)
+		fmt.Fprintf(os.Stderr, "%s %s → %s\n%d files · %d bytes · %d verified · %d bytes left · %d bytes free\n", o.displayName(), m.Revision, w.dir, report.Files, report.Bytes, report.FilesVerified, report.Remaining, report.Available)
 		if o.dry {
 			for _, p := range jobs {
 				fmt.Fprintf(os.Stderr, "%12d  %s\n", p.remaining(), p.state.File.Path)

@@ -182,7 +182,14 @@ type card struct {
 	Gated    bool   `json:"gated"`
 }
 
-func (c *apiClient) card(ctx context.Context) (card, error) {
+func (c *apiClient) modelInfo(ctx context.Context, o options) (card, error) {
+	if o.consumerGPU {
+		m, err := c.tree(ctx, o, "")
+		if err != nil {
+			return card{}, err
+		}
+		return card{ID: consumerModel, Revision: m.Revision, Count: m.Count, Bytes: m.Bytes, Gated: true}, nil
+	}
 	var model card
 	_, err := c.request(ctx, "GET", "", nil, 200, &model)
 	if err == nil && (model.ID != "magi-2" || !exactRevision(model.Revision) || model.Count < 1 || model.Bytes <= 0) {
