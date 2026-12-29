@@ -5,7 +5,7 @@ script=$1
 shift
 set -euo pipefail
 umask 077
-version=v0.3.0
+version=v0.4.0
 repo=higgsfield-ai/higgs-weights-cli
 fail() { printf 'higgs installer: %s\n' "$1" >&2; exit 1; }
 case "$(uname -s)" in
@@ -20,10 +20,10 @@ case "$(uname -m)" in
 esac
 asset="higgs-$os-$arch"
 case "$asset" in
-  higgs-darwin-arm64) expected=806983d7d6a911ba522fbdad3d39344d3e96867d4a8f2885fa8cb6c979fceea6 ;;
-  higgs-darwin-amd64) expected=d2b7da9c7a41f89d9235b85d5928c665c0fb2de07291fc4f5b0d75d594182f36 ;;
-  higgs-linux-arm64) expected=67f472f5bfb552bb5717cfd850f3ae9662c4a20eb72a1844fdbef0380f5b3649 ;;
-  higgs-linux-amd64) expected=8f814845899b194ee697de4270535179d0097b3bab2bb159ce5254cb6dddf2b5 ;;
+  higgs-darwin-arm64) expected=5276a04c5001b548938d5afd076de28ee4c4caaba4dcab083c4fa0eafc27efd5 ;;
+  higgs-darwin-amd64) expected=56396532302df5e915380a5eb2be065cf345e4c14b4bb8c5da02a944300c4539 ;;
+  higgs-linux-arm64) expected=7eb3bdd4ea04e99550c3b08ecb2e7d0326e75634762e9ba294351ba44edfed20 ;;
+  higgs-linux-amd64) expected=5c642dd12768d5b1728b83f7d51f956b2d89860cc1fc4fb9b281830553c76801 ;;
 esac
 if command -v sha256sum >/dev/null; then
   checksum=(sha256sum)
