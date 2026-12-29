@@ -1,6 +1,6 @@
 # MAGI-2 Model Weights
 
-Run these commands on the machine that will store the weights. MAGI-2 needs about 1.03 TB of free space. Magi-2 Local (INT4) is a separate download of about 380 GB.
+Run these commands on the machine that will store the weights. MAGI-2 needs about 1.03 TB of free space. For a single RTX PRO 6000, see [Magi-2 Local](#magi-2-local).
 
 ## 1. Install higgs
 
@@ -44,17 +44,36 @@ higgs download magi-2 --local-dir . --dry-run
 higgs download magi-2 ckpt/base/ --local-dir .
 ```
 
-## Magi-2 Local (INT4)
+## Magi-2 Local
 
-Use a separate directory for INT4. Check the size and preview the files before downloading.
+Run Magi-2 Local on **one NVIDIA RTX PRO 6000 Blackwell (96 GB)**. The default configuration uses a Linux host with 214 GiB of system RAM. Reserve 380 GB of disk space for the weights and extra space for generated videos.
+
+> The CLI supports Magi-2 Local. The weights will be available separately.
+
+**Preview the download**
 
 ```bash
 higgs info magi-2-local
 higgs download magi-2-local --dry-run
+```
+
+**Download to a separate directory**
+
+```bash
 higgs download magi-2-local --local-dir ./magi-2-local
 ```
 
-The default destination is `./magi-2-local`. The alias `magi-2-for-consumer-gpu` keeps its original destination so existing downloads can resume. Repeat the download command to resume. This release includes both `ckpt/text_encoder/` and `ckpt/text_encoder_mxfp8/`. It uses a fixed revision, so omit `--revision`.
+Repeat the same command to resume. If you started with `magi-2-for-consumer-gpu`, keep using that alias and directory. Both names use a fixed revision, so omit `--revision`.
+
+**Run on the RTX PRO 6000**
+
+From the directory where you ran the download, point the inference code to the checkpoints.
+
+```bash
+export MAGI2_CKPT_ROOT="$PWD/magi-2-local/ckpt"
+```
+
+In the same shell, check out the `rtx-6000-pro` branch of [MAGI-2](https://github.com/higgsfield-ai/MAGI-2/tree/rtx-6000-pro) and follow the [single-GPU guide](https://github.com/higgsfield-ai/MAGI-2/tree/rtx-6000-pro#one-rtx-pro-6000). Skip the checkpoint download and conversion steps. The bundle includes the MXFP8 text encoder.
 
 ## License
 
